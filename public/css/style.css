@@ -91,7 +91,7 @@ body{
 /* show page*/
 .show-img{
     height: 40vh;
-    width: 50% !important;
+    width: 70% !important;
     background-size: cover !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
@@ -109,4 +109,5 @@ body{
   .delete-btn{
     margin-top: 0.5rem !important;
   }
+  
 }

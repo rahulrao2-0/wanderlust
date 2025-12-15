@@ -31,6 +31,7 @@ const { clear } = require('console');
 app.set("view engine","ejs");
 app.set("views",path.join(__dirname,"views"));
 app.use(express.urlencoded({extended:true}));
+app.use(express.json());
 app.use(methodOverride("_method"));
 app.engine('ejs',ejsMate); 
 app.use(express.static(path.join(__dirname,"public")));
@@ -79,9 +80,6 @@ const sessionOptions ={
     },
 };
 
-// app.get("/",(req,res)=>{
-//     res.send("hii iam root")
-// })
 
 app.use(session(sessionOptions));
 app.use(flash());
@@ -97,8 +95,10 @@ app.use((req,res,next)=>{
     res.locals.success = req.flash("success");
     res.locals.error = req.flash("error");
     res.locals.currentUser = req.user;
+    // console.log(req.user)
     next();
 })
+
 
 
 // app.get("/demouser",async(req,res)=>{
@@ -116,7 +116,11 @@ app.use((req,res,next)=>{
 
 
 
-
+// app.get("/",
+// async(req,res)=>{
+//     const allListings = await Listing.find({});
+//     res.render("listings/index.ejs",{allListings})
+// });
 
 app.use("/listings",listingsRouter);
 

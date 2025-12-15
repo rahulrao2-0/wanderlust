@@ -51,6 +51,9 @@ body{
     align-items: space-evenly;
 
 }
+.card{
+    width: 100% !important;
+}
 
 .listing-card{
     border: none !important;
@@ -80,11 +83,30 @@ body{
 
 /* edit*/
 .edit-btn{
+    margin-top: 0.5rem !important;
      background-color: #fe424d !important;
-    border: none !important;
+     border: none !important;
 }
 
 /* show page*/
 .show-img{
-    height: 30vh;
+    height: 40vh;
+    width: 50% !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+
+}
+
+.delete-btn{
+    font-size:1rem !important
+}
+@media (max-width: 986px) {
+  .btn-div{
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .delete-btn{
+    margin-top: 0.5rem !important;
+  }
 }

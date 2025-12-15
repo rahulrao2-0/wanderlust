@@ -12,9 +12,14 @@
             margin-top: 1.5rem;
             opacity: 0.7;
         }
+        .filter a{
+            text-decoration: none;
+        }
         .filter:hover{
             opacity: 1;
             cursor: pointer;
+            text-decoration: underline;
+            
         }
         .tax-info{
             display: none;
@@ -29,41 +34,44 @@
 
     </style>
     <div id="filters">
-        <div class="filter">
+        <!-- <div class="filter">
             <div><i class="fa-solid fa-fire"></i></div>
              <p>Trending</p>
-        </div>
+        </div> -->
         <div class="filter">
             <div><i class="fa-solid fa-bed"></i></i></div>
-             <p>Rooms</p>
+             <a href="/listings/recomend?tag=rooms">Rooms</a>
         </div>
         <div class="filter">
             <div><i class="fa-solid fa-mountain-city"></i></div>
-             <p>Iconic cities</p>
+             <a href="/listings/recomend?tag=iconicCities">Iconic Cities</a>
         </div>
         <div class="filter">
             <div><i class="fa-solid fa-mountain"></i></i></div>
-             <p>Mountains</p>
+             <a href="/listings/recomend?tag=mountains">Mountains</a>
         </div>
         <div class="filter">
             <div><i class="fa-brands fa-fort-awesome"></i></div>
-             <p>Castles</p>
+             <a href="/listings/recomend?tag=castles">Castles</a>
         </div>
         <div class="filter">
             <div><i class="fa-solid fa-person-swimming"></i></div>
-             <p>Amazing Pools</p>
+             <a href="/listings/recomend?tag=amazingPools">Amazing Pools</a>
         </div>
         <div class="filter">
             <div><i class="fa-solid fa-campground"></i></div>
-             <p>Camping</p>
+             <a href="/listings/recomend?tag=camping">Camping</a>
         </div>
         <div class="filter">
             <div><i class="fa-solid fa-cow"></i></div>
-             <p>Farms</p>
+             <a href="/listings/recomend?tag=farms">Farms</a>
+             
         </div>
         <div class="filter">
-            <div><i class="fa-solid fa-snowman"></i></div>
-             <p>Arctic</p>
+            <div><i class="fa-solid fa-snowman"></i>
+            </div>
+              <a href="/listings?tag=arctic">Arctic</a>
+            
         </div>
         <div class="tax-toggle">
             <div class="form-check form-check-reverse form-switch">

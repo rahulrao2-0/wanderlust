@@ -8,7 +8,7 @@ const listingSchema  = Joi.object({
         country :Joi.string().required(),
         price: Joi.number().required().min(0),
         image: Joi.string().allow("", null),
-
+        tags: Joi.array().items(Joi.string()).min(1),
     }).required(),
 })
 

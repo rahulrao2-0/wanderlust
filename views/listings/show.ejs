@@ -3,30 +3,33 @@
     <div class="col-8 offset-2">
         <h3><%=listing.title%></h3>
     <div>
-    <div class="card col-8   listing-card ">
+    <div class=" card col-8   listing-card ">
         <img src="<%= listing.image.url %>" class="card-img-top show-img" alt="listing image">
-        <div class="card-body">
+        <div class="card-body col-6">
             <p class="card-text">
-             <i>Owned by :-<%= listing.owner.username%></i> </p>
-            <p class="card-text"><%=listing.description%></p>
-            <p class="card-text">&#8377 <%=listing.price.toLocaleString("en-IN") %></p>
-            <p class="card-text"><%=listing.location%></p>
-                
-            <p class="card-text"><%=listing.country%></p>
+             <i><b>Owned By:-</b>&nbsp;&nbsp;<%= listing.owner.username%></i> </p>
+            <p class="card-text"><b>Overview:-</b>&nbsp;<%=listing.description%></p>
+            <p class="card-text"><b>Price:</b>&nbsp;&#8377 <%=listing.price.toLocaleString("en-IN") %></p>
+            <p class="card-text"><b>Located at :-</b>&nbsp;<%=listing.location%></p>    
+            <p class="card-text"><b>Country:-</b>&nbsp;<%=listing.country%></p>
+            <p class="card-text"><b>Category:-</b>&nbsp;<%=listing.tags%></p>
         </div>
-    </div> 
-    
-    
-        <a href="/listings/<%=listing.id%>/edit" class="btn btn-dark">Edit</a>
-        <br>
-        <br>
-        <form action="/listings/<%=listing._id%>?_method=delete" method="post">
-        <button class="btn btn-dark">Delete this listing</button>
-        </form>
-   
+    </div>  <% if(currentUser&&currentUser.username===listing.owner.username){ %>
+        <div class="row btn-div">
+        <div class="col-2 ">
+            <a href="/listings/<%=listing.id%>/edit" class="btn btn-danger edit-btn">Edit</a>
+        </div>
+        <div class="col-4 delete-btn">
+            <form action="/listings/<%=listing._id%>?_method=delete" method="post">
+                <button class="btn btn-dark ">Delete listing</button>
+            </form>
+            </div>
+         </div>
+        <% } %>
     </div>
+   
     <hr>
-    <div class="col-8 offset-2 mb-3">
+    <div class="col-6 offset-2 mb-3">
         <h4>Leave a Review</h4>
         <form action="/listings/<%=listing.id%>/reviews" method="post" novalidate class="needs-validation">
             <div class="mb-3 mt-3">
@@ -52,7 +55,7 @@
        <% for(review of listing.reviews){ %>
            <div class="card col-5 ms-3 mb-3 ">
              <div class="card-body">
-                <h5 class="card-title">Jane Doe</h5>
+                <h5 class="card-title"></h5>
                 <p class="card-text"> <%= review.comment %></p>
                 <p class="card-text"><%=  review.rating %> stars</p>
              </div>

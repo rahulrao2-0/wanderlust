@@ -5,8 +5,9 @@ const ExpressError = require("../utils/ExpressError.js");
 const {listingSchema,reviewSchema} = require("../schema.js");
 const Review = require("../models/review.js");
 const Listing = require("../models/listing.js");
-
-const reviewController = require("../controllers/review.js")
+const { saveRedirectUrl } = require("../middleware.js");
+const reviewController = require("../controllers/review.js");
+const { isLoggedIn } = require("../middleware.js");
 
 
 const validateReview = (req,res,next)=>{
@@ -25,6 +26,8 @@ const validateReview = (req,res,next)=>{
 router.post(
   "/",
   validateReview,
+  saveRedirectUrl,
+  // isLoggedIn,
   wrapAsync(reviewController.createReview)
 );
 

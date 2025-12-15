@@ -1,7 +1,16 @@
 const Listing = require("../models/listing");
 
 
-
+module.exports.recomendedListing = async(req,res)=>{
+    const category = req.query.tag; 
+    // console.log(category);
+    let resultListing = await Listing.find({tags:category});
+    if(!resultListing || resultListing.length===0){
+        req.flash("error","Requested Listing Not available!")
+        return res.redirect("/listings");
+    }
+    res.render("listings/recomendedListing.ejs",{resultListing , category});
+}
 module.exports.searchListing=async(req,res)=>{
     let searchedListing = req.query.listingName;
     searchedListing= searchedListing.toLocaleLowerCase();
@@ -39,6 +48,7 @@ module.exports.createListing =async(req,res,next)=>{
         let url=req.file.path;
         let filename = req.file.filename;
         const newListing =new Listing(req.body.listing);
+        console.log(req.body.listing);
         newListing.owner = req.user._id;
         newListing.image={url,filename};
         await newListing.save();
@@ -91,4 +101,11 @@ module.exports.deleteListing =async(req,res)=>{
     await Listing.findByIdAndDelete(id);
     req.flash("success","Listing Deleted ");
     res.redirect("/listings")
-}   
+}  
+
+module.exports.privacy=async(req,res)=>{
+    res.render("listings/privacy.ejs")
+}
+module.exports.terms=async(req,res)=>{
+    res.render("listings/terms.ejs")
+}

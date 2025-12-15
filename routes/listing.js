@@ -25,13 +25,21 @@ const validateListing = (req,res,next)=>{
 
 }
 
-//search route
-router.get("/search",listingController.searchListing)
+
+
+
+
 // index route
 router.get("/", 
     wrapAsync(listingController.index)
 )
+//search route
+router.get("/recomend",listingController.recomendedListing)
+router.get("/search",listingController.searchListing)
 
+//Privacy & terms route
+router.get("/privacy",listingController.privacy)
+router.get("/terms",listingController.terms)
 //New Route 
 router.get("/new",
     validateListing,
@@ -46,7 +54,8 @@ router.get("/:id",
 
 router.post("/",
     upload.single('listing[image]'),
-    isLoggedIn,validateListing,wrapAsync(listingController.createListing))
+    isLoggedIn,validateListing,
+    wrapAsync(listingController.createListing))
 
 
 //Edit route

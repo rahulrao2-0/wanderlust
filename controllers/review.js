@@ -3,10 +3,10 @@ const Review = require("../models/review");
 
 module.exports.createReview = async (req, res) => {
     const { id } = req.params;
-
+    // console.log(currentUser);
     const listing = await Listing.findById(id);
     const review = new Review(req.body.review);
-    // console.log(review);
+    console.log(review);
 
     listing.reviews.push(review);
 

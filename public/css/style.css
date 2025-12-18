@@ -101,6 +101,13 @@ body{
 .delete-btn{
     font-size:1rem !important
 }
+.review-div{
+    display: flex;
+    flex-wrap: wrap;
+}
+.review-card{
+    width: 45% !important;
+}
 @media (max-width: 986px) {
   .btn-div{
     display: flex !important;
@@ -109,5 +116,12 @@ body{
   .delete-btn{
     margin-top: 0.5rem !important;
   }
-  
+}
+@media(max-width: 500px){
+    .show-img{
+        width: 100% !important;
+    }
+    .card-body{
+        width: 100% !important;
+    }
 }
